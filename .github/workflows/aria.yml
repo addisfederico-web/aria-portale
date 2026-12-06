@@ -31,7 +31,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Scarica ed elabora
-        run: python aggiorna_aria.py
+        run: python aggiorna_aria.py; python balneazione.py
 
       - name: Salva i dati
         if: always()

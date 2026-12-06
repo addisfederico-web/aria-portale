@@ -16,3 +16,11 @@ Inquinanti: `pm10`, `pm25`, `no2` (serie, annuario e preliminari) e `o3` (solo s
 ## Aggiornamento
 
 Il workflow gira ogni mese il giorno 20 e riscrive un file solo se è cambiato. Fonte: ISPRA - SNPA, licenza CC-BY 4.0.
+
+## Acque di balneazione
+
+| File | Contenuto |
+|---|---|
+| `dati/balneazione/acque_balneazione.csv` | Ogni area di balneazione italiana (mare, laghi, fiumi) con comune, coordinate e classificazione di qualità per stagione (eccellente, buona, sufficiente, scarsa) dal 1990 |
+
+Fonte: Agenzia Europea dell'Ambiente (EEA), banca dati WISE della direttiva 2006/7/CE (dati trasmessi dall'Italia), CC BY 4.0. Aggiornamento mensile insieme alla qualità dell'aria (`balneazione.py`).
