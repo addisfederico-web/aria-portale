@@ -1,0 +1,98 @@
+{
+ "serie_storiche/pm10": {
+  "sha256": "5af233d7542903c2ec2b631ba1d2fea9b8ab88b92f6d6a175fc71fb51037a4cc",
+  "righe": 9507,
+  "fonte": "https://www.isprambiente.gov.it/files2024/attivita/aria/2024-01-09_2002_2022_pm10__statistiche.csv",
+  "aggiornato": "2026-12-06"
+ },
+ "serie_storiche/pm25": {
+  "sha256": "ecfe8016d1c83b8da51032b8852b437eee9d46561a4a8506a28f30c5be158500",
+  "righe": 3537,
+  "fonte": "https://www.isprambiente.gov.it/files2024/attivita/aria/2024-01-09_2004_2022_pm25__statistiche.csv",
+  "aggiornato": "2026-12-06"
+ },
+ "serie_storiche/no2": {
+  "sha256": "d42601dacf3bdf03707ac3bf24577ed699e681ad91732c409cceb62d6e83be5a",
+  "righe": 11407,
+  "fonte": "https://www.isprambiente.gov.it/files2024/attivita/aria/2024-01-09-2001_2022-no2-_statistiche.csv",
+  "aggiornato": "2026-12-06"
+ },
+ "serie_storiche/o3": {
+  "sha256": "b2f28143597780a20958ea530f679918d97602911dae1eabc8fc16450a0e52ae",
+  "righe": 6414,
+  "fonte": "https://www.isprambiente.gov.it/files2024/attivita/aria/2024-02-26_2002_2022_o3_statistiche.csv",
+  "aggiornato": "2026-12-06"
+ },
+ "annuario/pm10_2024": {
+  "sha256": "a615c0c50618b7377fa9632c914b7dc08b9d7b1bdf2b431d556d6404eebd5922",
+  "righe": 577,
+  "fonte": "https://indicatoriambientali.isprambiente.it/sites/default/files/indicatori_ambientali/2025-12-03/TABELLA_1_PM10_2024_DATI%20E%20STATISTICHE_%20rev.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "annuario/pm25_2024": {
+  "sha256": "18904d567b3583d8d93323882a53103fd6a411af0662e53e65f8365010d4e8a3",
+  "righe": 343,
+  "fonte": "https://indicatoriambientali.isprambiente.it/sites/default/files/indicatori_ambientali/2025-12-10/TABELLA%201_PM25_2024_DATI_E_STATISTICHE_rev.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "annuario/no2_2024": {
+  "sha256": "e198e8b30fc5948ddf36756fae4a281cf55e8562bbe9c0e414e41c5d161333a4",
+  "righe": 626,
+  "fonte": "https://indicatoriambientali.isprambiente.it/sites/default/files/indicatori_ambientali/2025-12-12/TABELLA%201_NO2_2024_DATI%20E%20STATISTICHE.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/pm10_2023": {
+  "sha256": "bc03f3727cf9122f4e0e885992cebdad542d4e793542274fda27417358e35625",
+  "righe": 556,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2024/03/20240307_2023_PM10_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/pm10_2024": {
+  "sha256": "33e0e544d1e1a1494c2142720f655cc5c3fcfd00d155938601e39aec7a0d6cce",
+  "righe": 552,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2025/03/20250218_2024_PM10_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/pm10_2025": {
+  "sha256": "f6466e22af16838109ae2fdb50c448573c8a08b45437c4c3db493da84580aa3e",
+  "righe": 564,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2026/04/20260403_2025_PM10_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/pm25_2023": {
+  "sha256": "d03a7b8c533e525f4720de8f8bd7610dd16c252f927417ccc9ee1a361a793e43",
+  "righe": 312,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2024/03/20240307_2023_PM25_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/pm25_2024": {
+  "sha256": "fb8eb66a1dbae3443b1387b61037bed6b1e7ec08a24fcf53bb88a0254d53a56e",
+  "righe": 319,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2025/03/20250218_2024_PM25_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/pm25_2025": {
+  "sha256": "e6406710a80300c75648a5cd040cf778f0fdd4e97b6a619bdda58ad9cec1b10b",
+  "righe": 331,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2026/04/20260403_2025_PM25_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/no2_2023": {
+  "sha256": "b59804f032b41998929387822c0e2f43f82c6d42f68f7c09e82387c9ee2d786f",
+  "righe": 610,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2024/03/20240307_2023_NO2_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/no2_2024": {
+  "sha256": "47f8bcf8084c81bc9473363a44a40e7b787c832d98649332d3f30d763c906d85",
+  "righe": 618,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2025/03/20250307_2024_NO2_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ },
+ "preliminari/no2_2025": {
+  "sha256": "d5e2aeb9509d3e8bae24ea4b37ba1bfac337ee07caba0d6d4680aa62df3911da",
+  "righe": 633,
+  "fonte": "https://www.snpambiente.it/wp-content/uploads/2026/04/20260403_2025_NO2_TABELLA_ISQA.xlsx",
+  "aggiornato": "2026-12-06"
+ }
+}
