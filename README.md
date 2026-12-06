@@ -1,4 +1,4 @@
-# aria-portale-immobiliare
+# aria-portale
 
 Qualità dell'aria in Italia per stazione di monitoraggio, con il codice Istat del comune: PM10, PM2,5, biossido di azoto (NO2) e ozono (O3). Dati della rete SNPA (ISPRA e agenzie regionali per l'ambiente).
 
