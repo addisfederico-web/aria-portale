@@ -21,7 +21,7 @@ SQL = "https://discodata.eea.europa.eu/sql"
 TABELLA = "[WISE_BWD].[latest].[assessment_BathingWaterStatus]"
 OUT = Path("dati/balneazione")
 H = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) dati-comuni/1.0"}
-PAGINA = 5000
+PAGINA = 1000
 
 
 def interroga(query: str, pagina: int) -> list[dict]:
@@ -30,7 +30,7 @@ def interroga(query: str, pagina: int) -> list[dict]:
             r = requests.get(SQL, params={"query": query, "p": pagina, "nrOfHits": PAGINA}, headers=H, timeout=300)
             if r.status_code == 200:
                 return r.json().get("results", [])
-            print(f"  HTTP {r.status_code}: {r.text[:200]}")
+            print(f"  HTTP {r.status_code} (pagina {pagina}): {r.text[:300]!r}")
         except (requests.RequestException, ValueError) as e:
             print(f"  {e}")
         time.sleep(20 * (i + 1))
@@ -40,6 +40,12 @@ def interroga(query: str, pagina: int) -> list[dict]:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     righe, p = [], 1
+    try:
+        prova = interroga(f"SELECT TOP 1 * FROM {TABELLA}", 1)
+        print(f"tabella raggiungibile, colonne: {list(prova[0].keys()) if prova else []}")
+    except RuntimeError:
+        print("servizio EEA non disponibile oggi: si riprova alla prossima esecuzione")
+        return 0
     while True:
         blocco = interroga(f"SELECT * FROM {TABELLA} WHERE countryCode = 'IT'", p)
         righe += blocco
