@@ -134,9 +134,19 @@ def leggi(percorso, punti):
             indici = vicini(punti, LA.ravel(), LO.ravel())
             tvar = next(v for v in ("time", "valid_time", "forecast_period") if v in nc.variables)
             tv = nc.variables[tvar]
-            istanti = netCDF4.num2date(tv[:], tv.units, only_use_cftime_datetimes=False,
-                                       only_use_python_datetimes=True)
-            istanti = [datetime(t.year, t.month, t.day, t.hour, tzinfo=timezone.utc) for t in istanti]
+            unita_t = getattr(tv, "units", "")
+            print(f"Tempo: {tvar} units={unita_t!r} long_name={getattr(tv, 'long_name', '')!r}")
+            if "since" in unita_t:
+                istanti = netCDF4.num2date(tv[:], unita_t, only_use_cftime_datetimes=False,
+                                           only_use_python_datetimes=True)
+                istanti = [datetime(t.year, t.month, t.day, t.hour, tzinfo=timezone.utc) for t in istanti]
+            else:
+                # CAMS Europa: units "hours", long_name "FORECAST time from AAAAMMGG"
+                import re
+                m = re.search(r"(\d{8})", getattr(tv, "long_name", "")) or re.search(r"(\d{8})", os.path.basename(nome_file))
+                base_t = datetime.strptime(m.group(1), "%Y%m%d").replace(tzinfo=timezone.utc) if m else \
+                    datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+                istanti = [base_t + timedelta(hours=float(h)) for h in np.asarray(tv[:], dtype=float)]
             if tvar == "forecast_period":
                 print("Attenzione: tempo espresso come anticipo di previsione")
             print(f"{os.path.basename(nome_file)}: dimensioni {dict((k, len(d)) for k, d in nc.dimensions.items())}")
