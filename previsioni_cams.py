@@ -87,12 +87,20 @@ def scarica(data, destinazione):
         "type": ["forecast"],
         "time": ["00:00"],
         "leadtime_hour": [str(h) for h in range(ORE + 1)],
-        "data_format": "netcdf",
-        "download_format": "unarchived",
         "area": AREA,
     }
-    print(f"Richiesta {DATASET} del {data}")
-    c.retrieve(DATASET, richiesta, destinazione)
+    # il formato accettato dal dataset è cambiato nel tempo: si prova in ordine
+    errore = None
+    for formato in ({"data_format": "netcdf"}, {"data_format": "netcdf_zip"}, {"format": "netcdf"}):
+        print(f"Richiesta {DATASET} del {data}, {formato}")
+        try:
+            c.retrieve(DATASET, {**richiesta, **formato}, destinazione)
+            break
+        except Exception as e:  # richiesta rifiutata: prova il formato successivo
+            print(f"  rifiutata: {e}")
+            errore = e
+    else:
+        raise errore
     print(f"  scaricato {os.path.getsize(destinazione) / 1e6:.1f} MB")
 
 
