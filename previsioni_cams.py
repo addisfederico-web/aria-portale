@@ -231,7 +231,7 @@ def main():
 
     lavoro = tempfile.mkdtemp(prefix="cams_")
     try:
-        percorso = os.path.join(lavoro, "cams.grib")
+        percorso = os.path.join(lavoro, "cams.nc")
         scarica(oggi, percorso)
         dati = leggi(percorso, punti)
     finally:
