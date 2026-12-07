@@ -1,0 +1,75 @@
+name: Aggiorna previsioni aria e pollini (CAMS)
+
+# CAMS pubblica la corsa delle 00 UTC alle 06:45 UTC (fino a +48 h) e alle 08:30 UTC (fino a +96 h).
+# Il secondo orario recupera i ritardi; se la corsa del giorno è già elaborata non fa nulla.
+on:
+  schedule:
+    - cron: "20 9,12 * * *"
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: "Rielabora anche se la corsa del giorno è già stata elaborata"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: previsioni_aria
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Controlla la chiave dell'Atmosphere Data Store
+        env:
+          ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: |
+          if [ -z "$ADS_API_KEY$CDS_API_KEY" ]; then
+            echo "::error::Manca il secret ADS_API_KEY (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Installa dipendenze Python
+        run: pip install requests numpy scipy eccodes cdsapi
+
+      - name: Stato dell'ultima corsa pubblicata
+        run: |
+          if git fetch -q --depth 1 origin previsioni 2>/dev/null; then
+            git show origin/previsioni:stato_previsioni.json > "$RUNNER_TEMP/stato.json" || true
+          fi
+
+      - name: Scarica ed elabora
+        id: elabora
+        env:
+          ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: |
+          python previsioni_cams.py --uscita "$RUNNER_TEMP/uscita" --stato-precedente "$RUNNER_TEMP/stato.json" \
+            ${{ inputs.forza && '--forza' || '' }}
+
+      - name: Pubblica sul branch previsioni
+        if: steps.elabora.outputs.aggiornato == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/uscita"
+          git init -q -b previsioni
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Previsioni CAMS del $(date -u +%Y-%m-%d)"
+          # il branch contiene solo l'ultima previsione: nessuno storico, il repository non cresce
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" previsioni
