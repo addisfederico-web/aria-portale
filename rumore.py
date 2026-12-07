@@ -1,31 +1,37 @@
-"""Rumore: mappe acustiche strategiche (direttiva 2002/49/CE, END) per l'Italia, dai dati pubblicati dall'Agenzia
-europea dell'ambiente (EEA): curve di livello Lden e Lnight di strade principali, ferrovie, aeroporti e agglomerati.
-
-Fase attuale: cerca nel catalogo geografico dell'EEA i dataset delle curve di rumore e ne stampa i link.
-"""
-import json
-
+"""Rumore: mappe acustiche strategiche (direttiva 2002/49/CE, END) per l'Italia, dai servizi dell'Agenzia
+europea dell'ambiente (EEA). Fase attuale: esplora i servizi ArcGIS REST dell'EEA sul rumore."""
 import requests
 
-CATALOGO = "https://sdi.eea.europa.eu/catalogue/srv/api/search/records/_search"
 s = requests.Session()
-s.headers.update({"User-Agent": "aria-portale (GitHub Actions)", "Accept": "application/json",
-                  "Content-Type": "application/json"})
+s.headers["User-Agent"] = "aria-portale (GitHub Actions)"
 
 
-def main():
-    q = {"size": 30, "query": {"query_string": {"query": "\"noise contours\" OR \"noise exposure\" OR \"quiet areas\""}},
-         "_source": ["resourceTitleObject", "uuid", "link", "resourceDate", "createDate"]}
-    r = s.post(CATALOGO, data=json.dumps(q), timeout=120)
-    print(r.status_code)
-    for h in r.json().get("hits", {}).get("hits", []):
-        src = h["_source"]
-        titolo = (src.get("resourceTitleObject") or {}).get("default", "")
-        print(f"\n== {titolo} [{src.get('uuid')}]")
-        for l in src.get("link", []) or []:
-            url = l.get("urlObject", {}).get("default") or l.get("url")
-            print(f"   {l.get('protocol')}: {url}")
+def j(url, **p):
+    try:
+        r = s.get(url, params={"f": "json", **p}, timeout=120)
+        return r.json()
+    except Exception as e:
+        print(f"  {url}: {e}")
+        return {}
 
 
-if __name__ == "__main__":
-    main()
+def esplora(base, cartella="", livello=0):
+    d = j(f"{base}/{cartella}".rstrip("/"))
+    for c in d.get("folders", []) or []:
+        if livello < 2:
+            esplora(base, c, livello + 1)
+    for sv in d.get("services", []) or []:
+        nome, tipo = sv.get("name"), sv.get("type")
+        if "oise" not in nome and "Noise" not in cartella:
+            continue
+        info = j(f"{base}/{nome}/{tipo}")
+        print(f"SERVIZIO {base}/{nome}/{tipo}: capacità {info.get('capabilities')}")
+        for l in info.get("layers", []) or []:
+            print(f"   layer {l.get('id')}: {l.get('name')}")
+
+
+for base in ("https://noise.discomap.eea.europa.eu/arcgis/rest/services",
+             "https://discomap.eea.europa.eu/arcgis/rest/services",
+             "https://image.discomap.eea.europa.eu/arcgis/rest/services"):
+    print(f"== {base}")
+    esplora(base)
