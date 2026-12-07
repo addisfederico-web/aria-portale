@@ -52,12 +52,15 @@ VARIABILI = {
     "olive_pollen": "polline_olivo",
     "ragweed_pollen": "polline_ambrosia",
 }
-# parole del nome GRIB -> colonna (per riconoscere i campi qualunque sia lo shortName)
+# parole del nome della variabile NetCDF (nome breve + long_name) -> colonna
 RICONOSCI = [
-    ("2.5", "pm25"), ("pm2p5", "pm25"), ("pm10", "pm10"), ("10 um", "pm10"), ("10um", "pm10"),
-    ("nitrogen dioxide", "no2"), ("ozone", "o3"), ("sulphur dioxide", "so2"),
-    ("alder", "polline_ontano"), ("birch", "polline_betulla"), ("grass", "polline_graminacee"),
-    ("mugwort", "polline_artemisia"), ("olive", "polline_olivo"), ("ragweed", "polline_ambrosia"),
+    ("pm2p5", "pm25"), ("2.5", "pm25"), ("pm10", "pm10"), ("10 um", "pm10"), ("10um", "pm10"),
+    ("no2", "no2"), ("nitrogen dioxide", "no2"), ("o3_", "o3"), ("ozone", "o3"),
+    ("so2", "so2"), ("sulphur dioxide", "so2"),
+    ("apg", "polline_ontano"), ("alder", "polline_ontano"), ("bpg", "polline_betulla"), ("birch", "polline_betulla"),
+    ("gpg", "polline_graminacee"), ("grass", "polline_graminacee"), ("mpg", "polline_artemisia"),
+    ("mugwort", "polline_artemisia"), ("opg", "polline_olivo"), ("olive", "polline_olivo"),
+    ("rwpg", "polline_ambrosia"), ("ragweed", "polline_ambrosia"),
 ]
 INQUINANTI = ["pm10", "pm25", "no2", "o3", "so2"]
 POLLINI = [c for c in VARIABILI.values() if c.startswith("polline_")]
@@ -84,7 +87,8 @@ def scarica(data, destinazione):
         "type": ["forecast"],
         "time": ["00:00"],
         "leadtime_hour": [str(h) for h in range(ORE + 1)],
-        "data_format": "grib",
+        "data_format": "netcdf",
+        "download_format": "unarchived",
         "area": AREA,
     }
     print(f"Richiesta {DATASET} del {data}")
@@ -101,41 +105,50 @@ def riconosci(nome, short):
 
 
 def leggi(percorso, punti):
-    dati = defaultdict(dict)  # colonna -> istante -> valori nei comuni
-    indici = None
-    visti = {}
-    with open(percorso, "rb") as f:
-        while True:
-            gid = eccodes.codes_grib_new_from_file(f)
-            if gid is None:
-                break
-            try:
-                nome = eccodes.codes_get(gid, "name")
-                short = eccodes.codes_get(gid, "shortName")
-                unita = eccodes.codes_get(gid, "units")
-                colonna = riconosci(nome, short)
-                visti[(short, nome, unita)] = colonna
+    """{colonna: {istante UTC: valori nei comuni}} dal file NetCDF di CAMS."""
+    import zipfile
+    import netCDF4
+    if zipfile.is_zipfile(percorso):
+        cartella = os.path.dirname(percorso)
+        with zipfile.ZipFile(percorso) as z:
+            nomi = [n for n in z.namelist() if n.endswith(".nc")]
+            z.extractall(cartella)
+        file = [os.path.join(cartella, n) for n in nomi]
+    else:
+        file = [percorso]
+    dati = defaultdict(dict)
+    for nome_file in file:
+        with netCDF4.Dataset(nome_file) as nc:
+            lat = np.asarray(nc.variables["latitude"][:], dtype=float)
+            lon = np.asarray(nc.variables["longitude"][:], dtype=float)
+            lon = np.where(lon > 180, lon - 360, lon)
+            LA, LO = np.meshgrid(lat, lon, indexing="ij")
+            indici = vicini(punti, LA.ravel(), LO.ravel())
+            tvar = next(v for v in ("time", "valid_time", "forecast_period") if v in nc.variables)
+            tv = nc.variables[tvar]
+            istanti = netCDF4.num2date(tv[:], tv.units, only_use_cftime_datetimes=False,
+                                       only_use_python_datetimes=True)
+            istanti = [datetime(t.year, t.month, t.day, t.hour, tzinfo=timezone.utc) for t in istanti]
+            if tvar == "forecast_period":
+                print("Attenzione: tempo espresso come anticipo di previsione")
+            print(f"{os.path.basename(nome_file)}: dimensioni {dict((k, len(d)) for k, d in nc.dimensions.items())}")
+            for nome, var in nc.variables.items():
+                if var.ndim < 3:
+                    continue
+                testo = f"{nome} {getattr(var, 'long_name', '')} {getattr(var, 'species', '')}"
+                colonna = riconosci(testo, "")
+                unita = getattr(var, "units", "")
+                print(f"  {nome:12} {testo[:60]:60} [{unita}] -> {colonna}")
                 if colonna is None:
                     continue
-                d, t = str(eccodes.codes_get(gid, "validityDate")), int(eccodes.codes_get(gid, "validityTime"))
-                istante = datetime(int(d[:4]), int(d[4:6]), int(d[6:]), t // 100, t % 100, tzinfo=timezone.utc)
-                valori = eccodes.codes_get_values(gid).astype(np.float64)
-                if eccodes.codes_get(gid, "bitmapPresent"):
-                    valori[valori == eccodes.codes_get(gid, "missingValue")] = np.nan
-                if indici is None:
-                    lat = eccodes.codes_get_array(gid, "latitudes")
-                    lon = eccodes.codes_get_array(gid, "longitudes")
-                    lon = np.where(lon > 180, lon - 360, lon)
-                    indici = vicini(punti, lat, lon)
-                v = valori[indici]
-                if colonna in INQUINANTI and unita.replace(" ", "") in ("kgm**-3", "kgm-3"):
-                    v = v * 1e9  # kg/m³ -> µg/m³
-                dati[colonna][istante] = v
-            finally:
-                eccodes.codes_release(gid)
-    print("Campi nel file:")
-    for (short, nome, unita), colonna in sorted(visti.items(), key=lambda x: str(x[1])):
-        print(f"  {short:12} {nome:45} {unita:15} -> {colonna}")
+                arr = np.ma.filled(np.asarray(var[:], dtype=float), np.nan) if np.ma.isMaskedArray(var[:]) \
+                    else np.asarray(var[:], dtype=float)
+                # dimensioni attese: tempo, (livello), lat, lon
+                arr = arr.reshape(arr.shape[0], -1, arr.shape[-2] * arr.shape[-1])[:, 0, :]
+                if colonna in INQUINANTI and unita.replace(" ", "") in ("kgm**-3", "kgm-3", "kg/m3"):
+                    arr = arr * 1e9
+                for k, t in enumerate(istanti):
+                    dati[colonna][t] = arr[k, indici]
     return dati
 
 
