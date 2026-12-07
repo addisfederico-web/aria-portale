@@ -1,46 +1,30 @@
 """Rumore: mappe acustiche strategiche (direttiva 2002/49/CE, END) per l'Italia, dai dati pubblicati dall'Agenzia
 europea dell'ambiente (EEA): curve di livello Lden e Lnight di strade principali, ferrovie, aeroporti e agglomerati.
 
-Fase attuale: individua i file e i servizi pubblicati dall'EEA e ne stampa la struttura nel log.
+Fase attuale: cerca nel catalogo geografico dell'EEA i dataset delle curve di rumore e ne stampa i link.
 """
-import re
-import sys
+import json
 
 import requests
 
-PAGINE = [
-    "https://www.eea.europa.eu/data-and-maps/data/data-on-noise-exposure-2",
-    "https://www.eea.europa.eu/data-and-maps/data/quiet-areas-in-europe-2",
-    "https://www.eea.europa.eu/en/datahub?query=noise%20contours",
-]
+CATALOGO = "https://sdi.eea.europa.eu/catalogue/srv/api/search/records/_search"
 s = requests.Session()
-s.headers["User-Agent"] = "aria-portale (GitHub Actions)"
+s.headers.update({"User-Agent": "aria-portale (GitHub Actions)", "Accept": "application/json",
+                  "Content-Type": "application/json"})
 
 
 def main():
-    link = set()
-    for p in PAGINE:
-        try:
-            r = s.get(p, timeout=120)
-            print(f"{p}: {r.status_code}, {len(r.text)} caratteri")
-        except requests.RequestException as e:
-            print(f"{p}: {e}")
-            continue
-        for u in re.findall(r'href="([^"]+)"', r.text):
-            if re.search(r"noise|contour|sdi\.eea|discomap|datashare|gpkg|\.zip|doi\.org", u, re.I):
-                link.add(u if u.startswith("http") else requests.compat.urljoin(p, u))
-    for u in sorted(link):
-        print("LINK", u)
-    # servizi ArcGIS REST dell'EEA sul rumore
-    for base in ("https://discomap.eea.europa.eu/arcgis/rest/services/Noise",
-                 "https://discomap.eea.europa.eu/arcgis/rest/services"):
-        try:
-            r = s.get(base, params={"f": "json"}, timeout=120)
-            j = r.json()
-        except Exception as e:
-            print(f"{base}: {e}")
-            continue
-        print(f"{base}: cartelle {j.get('folders')} servizi {[x.get('name') for x in j.get('services', [])]}")
+    q = {"size": 30, "query": {"query_string": {"query": "\"noise contours\" OR \"noise exposure\" OR \"quiet areas\""}},
+         "_source": ["resourceTitleObject", "uuid", "link", "resourceDate", "createDate"]}
+    r = s.post(CATALOGO, data=json.dumps(q), timeout=120)
+    print(r.status_code)
+    for h in r.json().get("hits", {}).get("hits", []):
+        src = h["_source"]
+        titolo = (src.get("resourceTitleObject") or {}).get("default", "")
+        print(f"\n== {titolo} [{src.get('uuid')}]")
+        for l in src.get("link", []) or []:
+            url = l.get("urlObject", {}).get("default") or l.get("url")
+            print(f"   {l.get('protocol')}: {url}")
 
 
 if __name__ == "__main__":
