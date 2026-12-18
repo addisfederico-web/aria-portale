@@ -43,3 +43,18 @@ Il workflow `previsioni_aria.yml` gira ogni giorno alle 09:20 e alle 12:20 UTC e
 
 Fonte: Copernicus Atmosphere Monitoring Service (CAMS), European air quality forecasts. Contiene informazioni modificate del Copernicus Atmosphere Monitoring Service.
 
+
+## Rumore (mappe acustiche strategiche)
+
+Esposizione della popolazione al rumore secondo le mappe acustiche strategiche che l'Italia comunica all'Unione europea (direttiva 2002/49/CE, END), round 2022 con dati 2021. Fasce in dB(A): **Lden** è il livello medio su giorno, sera e notte (con penalità per sera e notte), **Lnight** quello notturno (23-7). Le soglie di riferimento europee sono 55 dB Lden e 50 dB Lnight.
+
+| File | Contenuto |
+|---|---|
+| `dati/rumore/agglomerati.csv` | Per i 35 agglomerati urbani e per sorgente (strade, ferrovie, aeroporti, industria): abitanti, persone esposte per fascia di Lden (55-59 … 75 e oltre) e di Lnight (50-54 … 70 e oltre), totale e percentuale sopra soglia |
+| `dati/rumore/comuni_agglomerati.csv` | Comuni il cui centro abitato cade nell'area di un agglomerato, con il codice Istat |
+| `dati/rumore/aeroporti.csv` | Grandi aeroporti: movimenti annui, coordinate e persone esposte per fascia |
+| `dati/rumore/stato.json` | Fonte e disponibilità delle curve di rumore |
+
+Le persone esposte sono arrotondate al centinaio, come nei dati comunicati; un campo vuoto indica un dato non comunicato. Le curve di rumore (il livello sulla singola strada o indirizzo) non sono ancora incluse: il download dell'EEA (sdi.eea.europa.eu) non risponde, e `stato.json` indica quando torna disponibile. Il workflow `rumore.yml` gira il 22 di ogni mese.
+
+Fonte: Agenzia europea dell'ambiente (EEA), Noise data reported under Environmental Noise Directive (END), CC BY 4.0.

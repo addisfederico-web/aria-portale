@@ -54,6 +54,14 @@ def interroga(layer, **p):
     return d.get("features") or []
 
 
+def nome_pulito(n):
+    """'Reggio nell''Emilia' (nome con apici SQL nel servizio EEA) -> Reggio nell'Emilia"""
+    n = (n or "").strip()
+    if len(n) > 1 and n[0] == n[-1] == "'":
+        n = n[1:-1].replace("''", "'")
+    return n
+
+
 def valore(v):
     """-1 e -2 nel servizio EEA indicano dato non comunicato o non disponibile."""
     return "" if v is None or (isinstance(v, (int, float)) and v < 0) else int(round(v))
@@ -102,7 +110,7 @@ def main():
     righe, aree = [], {}
     for f in interroga(LAYER_AGGLOMERATI, returnGeometry="true", outSR=4326, maxAllowableOffset=0.0005):
         a = f["attributes"]
-        riga = {"id_agglomerato": a["RLID"], "agglomerato": a["AGGLOMERAT"],
+        riga = {"id_agglomerato": a["RLID"], "agglomerato": nome_pulito(a["AGGLOMERAT"]),
                 "sorgente": codici.get(a.get("NoiseSource"), f"sorgente_{a.get('NoiseSource')}"),
                 "abitanti": valore(a.get("N_INHAB"))}
         for campo, col in FASCE_LDEN + FASCE_LNIGHT:
@@ -115,7 +123,7 @@ def main():
         if a["RLID"] not in aree:
             g = area_esri(f.get("geometry"))
             if g is not None and not g.is_empty:
-                aree[a["RLID"]] = (a["AGGLOMERAT"], g)
+                aree[a["RLID"]] = (nome_pulito(a["AGGLOMERAT"]), g)
     righe.sort(key=lambda r: (r["agglomerato"], r["sorgente"]))
     scrivi("agglomerati.csv", righe,
            ["id_agglomerato", "agglomerato", "sorgente", "abitanti"] + [c for _, c in FASCE_LDEN]
