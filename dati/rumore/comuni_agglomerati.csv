@@ -1,0 +1,96 @@
+codice_istat;comune;id_agglomerato;agglomerato
+035033;Reggio nell'Emilia;AG_IT_00_00034;'Reggio nell''Emilia'
+072006;Bari;AG_IT_00_00001;Bari
+037006;Bologna;AG_IT_00_00002;Bologna
+037009;Calderara di Reno;AG_IT_00_00002;Bologna
+037011;Casalecchio di Reno;AG_IT_00_00002;Bologna
+037019;Castel Maggiore;AG_IT_00_00002;Bologna
+037054;San Lazzaro di Savena;AG_IT_00_00002;Bologna
+021008;Bolzano/Bozen;AG_IT_00_00025;Bolzano
+017029;Brescia;AG_IT_00_00016;Brescia
+118002;Assemini;AG_IT_00_00013;Cagliari
+118006;Cagliari;AG_IT_00_00013;Cagliari
+118014;Elmas;AG_IT_00_00013;Cagliari
+118026;Maracalagonis;AG_IT_00_00013;Cagliari
+118028;Monserrato;AG_IT_00_00013;Cagliari
+118038;Quartu Sant'Elena;AG_IT_00_00013;Cagliari
+118039;Quartucciu;AG_IT_00_00013;Cagliari
+118048;Selargius;AG_IT_00_00013;Cagliari
+118053;Sestu;AG_IT_00_00013;Cagliari
+118054;Settimo San Pietro;AG_IT_00_00013;Cagliari
+087015;Catania;AG_IT_00_00003;Catania
+038008;Ferrara;AG_IT_00_00017;Ferrara
+048017;Firenze;AG_IT_00_00004;Florence
+071024;Foggia;AG_IT_00_00018;Foggia
+040012;Forlì;AG_IT_00_00019;Forlì
+010025;Genova;AG_IT_00_00005;Genoa
+059011;Latina;AG_IT_00_00020;Latina
+049009;Livorno;AG_IT_00_00021;Livorno
+083048;Messina;AG_IT_00_00022;Messina
+015009;Arese;AG_IT_00_00045;Milan-Monza
+015011;Assago;AG_IT_00_00045;Milan-Monza
+015027;Bollate;AG_IT_00_00045;Milan-Monza
+015032;Bresso;AG_IT_00_00045;Milan-Monza
+015036;Buccinasco;AG_IT_00_00045;Milan-Monza
+015074;Cesano Boscone;AG_IT_00_00045;Milan-Monza
+015077;Cinisello Balsamo;AG_IT_00_00045;Milan-Monza
+015081;Cologno Monzese;AG_IT_00_00045;Milan-Monza
+015093;Corsico;AG_IT_00_00045;Milan-Monza
+015146;Milano;AG_IT_00_00045;Milan-Monza
+015157;Novate Milanese;AG_IT_00_00045;Milan-Monza
+015159;Opera;AG_IT_00_00045;Milan-Monza
+015170;Pero;AG_IT_00_00045;Milan-Monza
+015171;Peschiera Borromeo;AG_IT_00_00045;Milan-Monza
+015182;Rho;AG_IT_00_00045;Milan-Monza
+015192;San Donato Milanese;AG_IT_00_00045;Milan-Monza
+015205;Segrate;AG_IT_00_00045;Milan-Monza
+015209;Sesto San Giovanni;AG_IT_00_00045;Milan-Monza
+015211;Settimo Milanese;AG_IT_00_00045;Milan-Monza
+015220;Trezzano sul Naviglio;AG_IT_00_00045;Milan-Monza
+015242;Vimodrone;AG_IT_00_00045;Milan-Monza
+015250;Baranzate;AG_IT_00_00045;Milan-Monza
+108001;Agrate Brianza;AG_IT_00_00045;Milan-Monza
+108009;Biassono;AG_IT_00_00045;Milan-Monza
+108012;Brugherio;AG_IT_00_00045;Milan-Monza
+108021;Concorezzo;AG_IT_00_00045;Milan-Monza
+108028;Lissone;AG_IT_00_00045;Milan-Monza
+108033;Monza;AG_IT_00_00045;Milan-Monza
+108034;Muggiò;AG_IT_00_00045;Milan-Monza
+108046;Vedano al Lambro;AG_IT_00_00045;Milan-Monza
+108049;Villasanta;AG_IT_00_00045;Milan-Monza
+036023;Modena;AG_IT_00_00023;Modena
+063049;Napoli;AG_IT_00_00007;Naples
+028060;Padova;AG_IT_00_00026;Padua
+082053;Palermo;AG_IT_00_00008;Palermo
+034027;Parma;AG_IT_00_00027;Parma
+054039;Perugia;AG_IT_00_00028;Perugia
+068028;Pescara;AG_IT_00_00029;Pescara
+033032;Piacenza;AG_IT_00_00030;Piacenza
+100005;Prato;AG_IT_00_00031;Prato
+039014;Ravenna;AG_IT_00_00032;Ravenna
+099014;Rimini;AG_IT_00_00035;Rimini
+058091;Roma;AG_IT_00_00009;Rome
+112050;Sassari;AG_IT_00_00037;Sassari
+073027;Taranto;AG_IT_00_00039;Taranto
+055032;Terni;AG_IT_00_00040;Terni
+032006;Trieste;AG_IT_00_00041;Trieste
+001008;Alpignano;AG_IT_00_00010;Turin
+001024;Beinasco;AG_IT_00_00010;Turin
+001048;Cambiano;AG_IT_00_00010;Turin
+001090;Collegno;AG_IT_00_00010;Turin
+001120;Grugliasco;AG_IT_00_00010;Turin
+001156;Moncalieri;AG_IT_00_00010;Turin
+001164;Nichelino;AG_IT_00_00010;Turin
+001171;Orbassano;AG_IT_00_00010;Turin
+001189;Pianezza;AG_IT_00_00010;Turin
+001194;Piossasco;AG_IT_00_00010;Turin
+001214;Rivalta di Torino;AG_IT_00_00010;Turin
+001219;Rivoli;AG_IT_00_00010;Turin
+001249;San Mauro Torinese;AG_IT_00_00010;Turin
+001257;Santena;AG_IT_00_00010;Turin
+001265;Settimo Torinese;AG_IT_00_00010;Turin
+001272;Torino;AG_IT_00_00010;Turin
+001280;Trofarello;AG_IT_00_00010;Turin
+001292;Venaria Reale;AG_IT_00_00010;Turin
+027042;Venezia;AG_IT_00_00011;Venice
+023091;Verona;AG_IT_00_00012;Verona

@@ -1,0 +1,12 @@
+{
+  "fonte": "Agenzia europea dell'ambiente (EEA), dati comunicati dall'Italia ai sensi della direttiva 2002/49/CE (END), round 2022 (anno 2021), CC BY 4.0",
+  "servizio": "https://noise.discomap.eea.europa.eu/arcgis/rest/services/noiseStoryMap/Noise_exposure_2025/MapServer",
+  "agglomerati": 35,
+  "comuni_in_agglomerati": 95,
+  "aeroporti": 9,
+  "curve_rumore_2022": {
+    "url": "https://sdi.eea.europa.eu/data/853e72e4-4642-47d1-8556-2cc231bd43e0",
+    "disponibili": false
+  },
+  "verificato": "2026-12-18"
+}
