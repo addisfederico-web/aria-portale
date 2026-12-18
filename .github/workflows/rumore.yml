@@ -24,7 +24,7 @@ jobs:
           python-version: "3.11"
 
       - name: Installa dipendenze
-        run: pip install requests
+        run: pip install requests numpy tifffile
 
       - name: Scarica ed elabora
         run: python rumore.py
