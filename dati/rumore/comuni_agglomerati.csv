@@ -1,5 +1,4 @@
 codice_istat;comune;id_agglomerato;agglomerato
-035033;Reggio nell'Emilia;AG_IT_00_00034;'Reggio nell''Emilia'
 072006;Bari;AG_IT_00_00001;Bari
 037006;Bologna;AG_IT_00_00002;Bologna
 037009;Calderara di Reno;AG_IT_00_00002;Bologna
@@ -68,6 +67,7 @@ codice_istat;comune;id_agglomerato;agglomerato
 033032;Piacenza;AG_IT_00_00030;Piacenza
 100005;Prato;AG_IT_00_00031;Prato
 039014;Ravenna;AG_IT_00_00032;Ravenna
+035033;Reggio nell'Emilia;AG_IT_00_00034;Reggio nell'Emilia
 099014;Rimini;AG_IT_00_00035;Rimini
 058091;Roma;AG_IT_00_00009;Rome
 112050;Sassari;AG_IT_00_00037;Sassari

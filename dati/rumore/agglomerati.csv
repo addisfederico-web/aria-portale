@@ -1,8 +1,4 @@
 id_agglomerato;agglomerato;sorgente;abitanti;lden_55_59;lden_60_64;lden_65_69;lden_70_74;lden_75_oltre;lden_55_oltre;perc_lden_55_oltre;lnight_50_54;lnight_55_59;lnight_60_64;lnight_65_69;lnight_70_oltre;lnight_50_oltre;perc_lnight_50_oltre
-AG_IT_00_00034;'Reggio nell''Emilia';aeroporti;169029;;;;;;;;;;;;;;
-AG_IT_00_00034;'Reggio nell''Emilia';ferrovie;169029;0;0;0;0;0;0;0.0;0;0;0;0;0;0;0.0
-AG_IT_00_00034;'Reggio nell''Emilia';industria;169029;;;;;;;;;;;;;;
-AG_IT_00_00034;'Reggio nell''Emilia';strade;169029;26600;29500;24800;6800;200;87900;52.0;26700;29500;11800;600;0;68600;40.6
 AG_IT_00_00001;Bari;aeroporti;316227;1400;300;0;0;0;1700;0.5;700;100;0;0;0;800;0.3
 AG_IT_00_00001;Bari;ferrovie;316227;22400;7500;2100;800;0;32800;10.4;19300;4100;1500;200;0;25100;7.9
 AG_IT_00_00001;Bari;industria;316227;300;100;0;0;0;400;0.1;100;0;0;0;0;100;0.0
@@ -103,6 +99,10 @@ AG_IT_00_00032;Ravenna;aeroporti;160509;;;;;;;;;;;;;;
 AG_IT_00_00032;Ravenna;ferrovie;160509;0;0;0;0;0;0;0.0;0;0;0;0;0;0;0.0
 AG_IT_00_00032;Ravenna;industria;160509;200;100;0;0;0;300;0.2;100;0;0;0;0;100;0.1
 AG_IT_00_00032;Ravenna;strade;160509;14600;7000;2700;200;0;24500;15.3;7300;2300;200;0;0;9800;6.1
+AG_IT_00_00034;Reggio nell'Emilia;aeroporti;169029;;;;;;;;;;;;;;
+AG_IT_00_00034;Reggio nell'Emilia;ferrovie;169029;0;0;0;0;0;0;0.0;0;0;0;0;0;0;0.0
+AG_IT_00_00034;Reggio nell'Emilia;industria;169029;;;;;;;;;;;;;;
+AG_IT_00_00034;Reggio nell'Emilia;strade;169029;26600;29500;24800;6800;200;87900;52.0;26700;29500;11800;600;0;68600;40.6
 AG_IT_00_00035;Rimini;aeroporti;148688;;;;;;;;;;;;;;
 AG_IT_00_00035;Rimini;ferrovie;148688;0;0;0;0;0;0;0.0;0;0;0;0;0;0;0.0
 AG_IT_00_00035;Rimini;industria;148688;100;0;0;0;0;100;0.1;100;0;0;0;0;100;0.1
