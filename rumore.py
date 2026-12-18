@@ -21,30 +21,35 @@ def j(url, **p):
         return {}
 
 
-for nome in STRATI:
-    url = f"{BASE}/{nome}/ImageServer"
-    print(f"\n## {nome}")
-    for parte in ("legend", "keyProperties", "info/iteminfo", "info/metadata"):
-        d = j(f"{url}/{parte}")
-        print(f"   {parte}: {json.dumps(d, ensure_ascii=False)[:700]}")
-    d = j(url)
-    print("   renderingRules:", [r.get("name") for r in d.get("rasterFunctionInfos") or []],
-          "| interpolazione:", d.get("defaultResamplingMethod"), "| campi:", [f["name"] for f in d.get("fields") or []])
-    cat = j(f"{url}/query", where="1=1", outFields="*", returnGeometry="false", resultRecordCount=5)
-    print("   catalogo:", json.dumps([f.get("attributes") for f in cat.get("features") or []], ensure_ascii=False)[:700])
+for nome in ("roads_day", "roads_night", "rails_day", "mosaic_air_day", "industrial_night"):
+    d = j(f"{BASE}/{nome}/ImageServer/legend")
+    print(nome, "legenda:", [l["label"] for l in d["layers"][0]["legend"]])
+    it = j(f"{BASE}/{nome}/ImageServer/query", where="Name LIKE '%Ital%' OR Name LIKE '%Roma%' OR Name LIKE '%Milano%' OR Name LIKE '%Bologna%' OR Name LIKE 'IT%'",
+           outFields="Name,MinPS,MaxPS", returnGeometry="false")
+    nomi = [f["attributes"]["Name"] for f in it.get("features") or []]
+    print("   elementi italiani:", len(nomi), nomi[:40])
+    tutti = j(f"{BASE}/{nome}/ImageServer/query", where="1=1", returnCountOnly="true")
+    print("   elementi totali:", tutti.get("count"))
 
-# riquadro di 5 x 5 km a Bologna (A1/A14), raster grezzo in TIFF
 import numpy as np  # noqa: E402
 import tifffile  # noqa: E402
+from PIL import Image  # noqa: E402
 
-for nome in ("roads_day", "roads_night", "rails_day", "mosaic_air_day"):
+for nome in ("roads_day", "mosaic_air_day"):
     url = f"{BASE}/{nome}/ImageServer/exportImage"
-    p = {"bbox": "4424000,2377000,4429000,2382000", "bboxSR": 3035, "imageSR": 3035, "size": "500,500",
-         "format": "tiff", "pixelType": "U8", "noData": 0, "interpolation": "RSP_NearestNeighbor", "f": "image"}
-    r = s.get(url, params=p, timeout=180)
-    print(f"\n## exportImage {nome}: HTTP {r.status_code} {r.headers.get('content-type')} {len(r.content)} byte")
-    try:
-        a = tifffile.imread(io.BytesIO(r.content))
-        print("   forma", a.shape, a.dtype, "valori", sorted(collections.Counter(a.ravel().tolist()).items()))
-    except Exception as e:
-        print("   non leggibile:", e, r.content[:200])
+    for fmt, extra in (("tiff", {}), ("png", {}), ("tiff", {"pixelType": "U8"}), ("tiff", {"compression": "LZW"})):
+        p = {"bbox": "4424000,2377000,4429000,2382000", "bboxSR": 3035, "imageSR": 3035, "size": "500,500",
+             "format": fmt, "interpolation": "RSP_NearestNeighbor", "f": "image", **extra}
+        r = s.get(url, params=p, timeout=180)
+        try:
+            a = tifffile.imread(io.BytesIO(r.content)) if fmt == "tiff" else np.array(Image.open(io.BytesIO(r.content)))
+            v = collections.Counter(a.ravel().tolist()) if a.ndim == 2 else collections.Counter(map(tuple, a.reshape(-1, a.shape[-1]).tolist()))
+            print(f"{nome} {fmt} {extra}: {a.shape} {a.dtype} {sorted(v.items())[:15]}")
+            if a.ndim == 2:
+                print("   riga 250:", a[250, ::25].tolist())
+        except Exception as e:
+            print(f"{nome} {fmt} {extra}: errore {e} {r.content[:120]}")
+    for x in range(4424000, 4429000, 500):
+        p = j(f"{BASE}/{nome}/ImageServer/identify", geometry=json.dumps({"x": x, "y": 2379500, "spatialReference": {"wkid": 3035}}),
+              geometryType="esriGeometryPoint", returnGeometry="false", returnCatalogItems="true", returnPixelValues="true")
+        print(f"   identify {x}: {p.get('value')} | {[c['attributes'].get('Name') for c in (p.get('catalogItems') or {}).get('features', [])][:3]}")
